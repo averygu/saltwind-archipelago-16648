@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盐风群岛 · 十日航记</title>
+<style>/* STYLE */</style></head><body>
+<!-- ICONS -->
+<main>
+<header><div class="brand"><svg><use href="#wheel"/></svg><div><h1>盐风群岛</h1><span>SALTWIND ARCHIPELAGO</span></div></div>
+ <div class="counter" id="resources" aria-label="船只状态"></div>
+ <div class="tools"><button id="guide">玩法</button><button id="save">航海日志</button></div>
+</header>
+<section class="mainGrid">
+ <div class="west">
+  <div class="atlas">
+   <div id="board"><canvas width="1800" height="1160" id="water" aria-hidden="true"></canvas>
+    <!-- CHART -->
+    <div id="islandKeys" role="group" aria-label="选择目的地"></div>
+    <div class="wind" id="tide"></div>
+   </div>
+   <div class="seafoot"><p id="mapHint"></p><button id="switchRoute">规划航线 ↗</button></div>
+  </div>
+  <div class="mission"><div class="questhead"><div><p class="over">灯塔修复计划</p><h2 id="questTitle">在第十日结束前点亮霜灯岬</h2></div><button id="goal">查看材料</button></div><div class="target" id="target"></div></div>
+ </div>
+ <aside id="desk" aria-label="港务台">
+  <div class="port"><div><p class="over" id="placeSub"></p><h2 id="place"></h2></div><span class="badge" id="hours"></span></div>
+  <div class="tabs" role="group" aria-label="港口操作">
+   <button data-tab="market">货市</button><button data-tab="jobs">委托</button><button data-tab="sail">航线</button><button data-tab="repair">灯塔</button>
+  </div>
+  <div id="stage"></div>
+  <div class="dock"><button id="supply">补给 +1<span>2 银币</span></button><button id="rest">休整一天<span>补给 +2</span></button></div>
+ </aside>
+</section>
+<div class="listen"><p id="report" role="status"></p><button id="undo">↶ 撤销上一步</button></div>
+<footer><span id="saveState"></span><button id="restart">重新启航</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialogHeader"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭窗口">×</button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="fileInput" accept="application/json,.json" hidden>
+<script>/* CODE */</script>
+</body></html>
