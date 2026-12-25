@@ -1,0 +1,35 @@
+{
+  "id":"sw-16648",
+  "version":1,
+  "days":10,
+  "capacity":8,
+  "fuelMax":12,
+  "wages":25,
+  "required":[4,3,2,0,0,0],
+  "tides":["东","南","西","北"],
+  "goods":[
+    {"name":"松木","unit":"箱","tone":"#965527","short":"木"},
+    {"name":"玻璃","unit":"箱","tone":"#418586","short":"玻"},
+    {"name":"灯油","unit":"桶","tone":"#bd6b27","short":"油"},
+    {"name":"海盐","unit":"袋","tone":"#6c7d8b","short":"盐"},
+    {"name":"帆布","unit":"卷","tone":"#b55139","short":"帆"},
+    {"name":"柑橘","unit":"篮","tone":"#ce7b23","short":"橘"}
+  ],
+  "ports":[
+    {"name":"白帆埠","sub":"木料集散地","at":[170,220],"rest":0,"buy":[6,null,null,4,10,null],"sell":[4,13,10,2,7,9]},
+    {"name":"镜砂岛","sub":"临海玻璃窑","at":[490,117],"rest":1,"buy":[null,9,null,null,6,null],"sell":[8,6,11,7,4,9]},
+    {"name":"橘湾","sub":"灯油与果园","at":[454,434],"rest":3,"buy":[null,null,8,null,null,4],"sell":[10,12,5,6,9,2]},
+    {"name":"霜灯岬","sub":"灯塔维修站","at":[743,260],"rest":2,"buy":[null,null,null,7,null,null],"sell":[7,12,10,4,12,10]}
+  ],
+  "lanes":[[0,1,0,1],[0,2,1,1],[0,3,0,2],[1,2,1,2],[1,3,1,1],[2,3,0,1]],
+  "orders":[
+    {"id":"K1","title":"窑口缺盐","port":1,"item":3,"qty":2,"pay":21,"due":3},
+    {"id":"K2","title":"给灯塔补帆","port":3,"item":4,"qty":1,"pay":17,"due":5},
+    {"id":"K3","title":"果园修木箱","port":2,"item":0,"qty":2,"pay":28,"due":4},
+    {"id":"K4","title":"码头换窗","port":0,"item":1,"qty":1,"pay":20,"due":6},
+    {"id":"K5","title":"风车保养","port":1,"item":2,"qty":1,"pay":19,"due":7},
+    {"id":"K6","title":"橘子到家","port":0,"item":5,"qty":3,"pay":36,"due":8},
+    {"id":"K7","title":"灯塔守夜人","port":3,"item":5,"qty":2,"pay":26,"due":9},
+    {"id":"K8","title":"凉棚遮阳","port":2,"item":4,"qty":2,"pay":26,"due":10}
+  ]
+}
