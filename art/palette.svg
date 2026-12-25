@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="162" viewBox="0 0 700 162">
+ <title>Saltwind primary colors</title>
+ <rect width="700" height="162" fill="#fffcf1"/>
+ <path fill="#173b40" d="M20 20h120v89H20Z"/><path fill="#247889" d="M155 20h120v89H155Z"/>
+ <path fill="#67ceba" d="M290 20h120v89H290Z"/><path fill="#e6bc65" d="M425 20h120v89H425Z"/>
+ <path fill="#934820" d="M560 20h120v89H560Z"/>
+ <g font-size="17" font-family="monospace" fill="#173b40" text-anchor="middle">
+ <text x="80" y="140">#173B40</text><text x="215" y="140">#247889</text><text x="350" y="140">#67CEBA</text><text x="485" y="140">#E6BC65</text><text x="620" y="140">#934820</text>
+ </g>
+</svg>

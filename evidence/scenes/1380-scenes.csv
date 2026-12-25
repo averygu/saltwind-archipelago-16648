@@ -1,0 +1,8 @@
+scene,after_ms,frame,actions,day,coins,supplies,cargo,port,result
+start,305,1380-start.png,start,1,80,6,0,白帆埠,第 1 天　白帆埠启航准备，十日期限从今日算起
+route,941,1380-route.png,guide > close > buy=0 > buy=0 > buy=0 > buy=0 > buy=0 > buy=0 > buy=0 > buy=0 > undo > restart > cancel > restart > confirm > buy=0 > buy=0 > buy=0 > buy=0 > buy=3 > buy=3 > island=1,1,48,6,6,白帆埠,第 1 天　买入 1袋海盐，−4 银币
+commission,1132,1380-commission.png,go > tab=jobs,2,48,5,6,镜砂岛,第 2 天　顺潮航行 1 天，抵达镜砂岛，−1 补给
+beacon,1406,1380-beacon.png,job=K1 > tab=market > buy=1 > buy=1 > buy=1 > island=3 > go > unload,3,42,4,0,霜灯岬,第 3 天　卸入灯塔仓库，松木 ×4、玻璃 ×3
+success,2059,1380-success.png,save > export > close > close and reopen > rest > save > import invalid > close > save > import valid > confirm > island=2 > go > buy=2 > buy=2 > island=3 > go > unload > light,5,1,1,0,霜灯岬,第 5 天　支付 25 银币，霜灯岬的灯亮了
+lit,2222,1380-lit.png,close,5,1,1,0,霜灯岬,第 5 天　支付 25 银币，霜灯岬的灯亮了
+late,2586,1380-late.png,newTrip > rest > rest > rest > rest > rest > rest > rest > rest > rest > rest > confirm,10,80,12,0,白帆埠,第 10 天　第十日收工，塔灯仍未点亮

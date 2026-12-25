@@ -1,0 +1,6 @@
+Node v24.20.0 Playwright 1.62.1 Chromium 151.0.7922.34
+PASS 1380x920 mouse offline trade, capacity, cancel, sail, K1, unload, reopen, export, reject invalid, import, day 5 lit, day 10 late, undo, restart
+PASS 390x844 touch offline trade, capacity, cancel, sail, K1, unload, reopen, export, reject invalid, import, day 5 lit, day 10 late, undo, restart
+PASS 844x640 mouse offline trade, capacity, cancel, sail, K1, unload, reopen, export, reject invalid, import, day 5 lit, day 10 late, undo, restart
+PASS 320x690 touch offline trade, capacity, cancel, sail, K1, unload, reopen, export, reject invalid, import, day 5 lit, day 10 late, undo, restart
+PASS 4 viewports. No page errors, external HTTP requests or viewport overflow.
