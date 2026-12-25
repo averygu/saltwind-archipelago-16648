@@ -16,3 +16,20 @@ aside{display:flex;flex-direction:column;padding:24px 22px 18px}.port{padding-bo
 @media(max-width:510px){.target{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}.flag{font-size:12px;padding:3px 9px}.flag i{display:none}.flag.current:after{content:"·此处";font-weight:450;font-size:11px}.seafoot{padding:9px 12px}.wind{font-size:11px}.flag.selected{outline-offset:1px}.brand svg{width:32px;height:32px}.brand h1{font-size:22px}.brand span{display:none}.res strong{font-size:20px}.res:first-child strong{font-size:17px}.res:not(:first-child) span{display:none}.res:first-child{padding:5px 10px}.res svg{width:24px;height:24px}.res{gap:3px}.over{font-size:11px}.questhead h2{font-size:16px}.questhead .over{display:none}.questhead button{padding:8px}.trade{grid-template-columns:minmax(77px,1fr) 30px minmax(61px,.8fr) minmax(61px,.8fr);gap:5px}.trade .item{gap:4px}.trade .item svg{width:31px;height:31px}.trade .item b{font-size:14px}.trade .qty{font-size:18px}.trade button{font-size:13px}.job small{font-size:11px}.job button{min-width:78px}.dock span{margin-left:4px;font-size:12px}.dock button{font-size:13px;padding:12px 3px}aside{padding:15px}.tools button{padding:8px 10px}.mission{padding:12px 14px}.seafoot p{font-size:12px}.listen button,footer button{padding:8px 5px}.listen p{font-size:13px}dialog{padding:16px 18px}}
 @media(max-width:360px){.res i{font-size:12px}.res svg{width:20px;height:20px}.brand h1{font-size:20px}.tools button{padding:7px 9px}.flag{font-size:11px;padding:3px 6px}.wind{font-size:10px}.wind strong{padding:2px 5px}.seafoot{padding:7px 9px}.seafoot button{font-size:12px}.mission{padding:10px 11px}.questhead h2{font-size:14px}.target{gap:7px 11px}.trade{grid-template-columns:minmax(65px,1fr) 25px minmax(57px,.8fr) minmax(57px,.8fr)}.trade .item svg{width:26px;height:26px}.dock span{display:block}.routes button{font-size:14px}.dock button{padding:9px 4px}aside{padding:13px 10px}.job .fee{display:block}.job button{min-width:80px}.dialogfooter{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.forecast{display:none}
+@media(min-width:801px) and (max-width:1110px){
+  .forecast{display:block;border-top:1px solid var(--line);padding-top:13px;font-size:13px}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-top:7px}
+  .days div{display:grid;gap:4px;padding:7px 2px;text-align:center;background:#f2efdf;border-radius:7px}
+  .days div:first-child{background:#d9eee1}
+  .days small{font-size:11px;color:var(--sub)}
+}
+@media(max-width:800px){
+  header{position:sticky;top:-48px;z-index:13;background:#eeeada;box-shadow:0 0 0 7px #eeeada}
+  html{scroll-padding-top:66px}
+  .job button{padding:10px 5px;min-height:42px;white-space:nowrap}
+}
+@media(max-width:360px){
+  .job button{min-width:unset;font-size:12px}
+  .job .desc{gap:6px}
+}

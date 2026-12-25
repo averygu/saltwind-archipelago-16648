@@ -18,6 +18,23 @@ aside{display:flex;flex-direction:column;padding:24px 22px 18px}.port{padding-bo
 @media(max-width:510px){.target{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}.flag{font-size:12px;padding:3px 9px}.flag i{display:none}.flag.current:after{content:"·此处";font-weight:450;font-size:11px}.seafoot{padding:9px 12px}.wind{font-size:11px}.flag.selected{outline-offset:1px}.brand svg{width:32px;height:32px}.brand h1{font-size:22px}.brand span{display:none}.res strong{font-size:20px}.res:first-child strong{font-size:17px}.res:not(:first-child) span{display:none}.res:first-child{padding:5px 10px}.res svg{width:24px;height:24px}.res{gap:3px}.over{font-size:11px}.questhead h2{font-size:16px}.questhead .over{display:none}.questhead button{padding:8px}.trade{grid-template-columns:minmax(77px,1fr) 30px minmax(61px,.8fr) minmax(61px,.8fr);gap:5px}.trade .item{gap:4px}.trade .item svg{width:31px;height:31px}.trade .item b{font-size:14px}.trade .qty{font-size:18px}.trade button{font-size:13px}.job small{font-size:11px}.job button{min-width:78px}.dock span{margin-left:4px;font-size:12px}.dock button{font-size:13px;padding:12px 3px}aside{padding:15px}.tools button{padding:8px 10px}.mission{padding:12px 14px}.seafoot p{font-size:12px}.listen button,footer button{padding:8px 5px}.listen p{font-size:13px}dialog{padding:16px 18px}}
 @media(max-width:360px){.res i{font-size:12px}.res svg{width:20px;height:20px}.brand h1{font-size:20px}.tools button{padding:7px 9px}.flag{font-size:11px;padding:3px 6px}.wind{font-size:10px}.wind strong{padding:2px 5px}.seafoot{padding:7px 9px}.seafoot button{font-size:12px}.mission{padding:10px 11px}.questhead h2{font-size:14px}.target{gap:7px 11px}.trade{grid-template-columns:minmax(65px,1fr) 25px minmax(57px,.8fr) minmax(57px,.8fr)}.trade .item svg{width:26px;height:26px}.dock span{display:block}.routes button{font-size:14px}.dock button{padding:9px 4px}aside{padding:13px 10px}.job .fee{display:block}.job button{min-width:80px}.dialogfooter{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.forecast{display:none}
+@media(min-width:801px) and (max-width:1110px){
+  .forecast{display:block;border-top:1px solid var(--line);padding-top:13px;font-size:13px}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-top:7px}
+  .days div{display:grid;gap:4px;padding:7px 2px;text-align:center;background:#f2efdf;border-radius:7px}
+  .days div:first-child{background:#d9eee1}
+  .days small{font-size:11px;color:var(--sub)}
+}
+@media(max-width:800px){
+  header{position:sticky;top:-48px;z-index:13;background:#eeeada;box-shadow:0 0 0 7px #eeeada}
+  html{scroll-padding-top:66px}
+  .job button{padding:10px 5px;min-height:42px;white-space:nowrap}
+}
+@media(max-width:360px){
+  .job button{min-width:unset;font-size:12px}
+  .job .desc{gap:6px}
+}
 </style></head><body>
 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute">
  <symbol id="good0" viewBox="0 0 48 48"><g fill="#bb783f" stroke="#6f482d" stroke-width="1.8" stroke-linejoin="round">
@@ -101,7 +118,7 @@ aside{display:flex;flex-direction:column;padding:24px 22px 18px}.port{padding-bo
  </g>
  <g id="rock"><path d="M-14-2L-2-15L11-10L16 0L0 5Z" fill="#456566"/><path fill="#a6a989" d="M-14-2L-2-15L11-10L4-5Z"/><path d="M-19-1Q-10 8 10 6" fill="none" stroke="#caedd6" stroke-width="2"/></g>
  <g id="shrub" fill="#497748"><ellipse cx="3" cy="1" rx="12" ry="6"/><circle cy="-4" r="7" fill="#77a94e"/><circle cx="-7" cy="-3" r="4" fill="#bbcc70"/></g>
- <g id="beam" opacity="0"><path fill="url(#glow)" d="M-570-42L0-2L0 3L-600 185Z"/><circle r="33" fill="#ffe98e" opacity=".4"/></g>
+ <g id="beam"><path fill="url(#glow)" d="M-570-42L0-2L0 3L-600 185Z"/><circle r="33" fill="#ffe98e" opacity=".4"/></g>
 </defs>
 <g class="isle" data-place="0" transform="translate(170 220)">
  <use href="#base"/>
@@ -156,7 +173,7 @@ aside{display:flex;flex-direction:column;padding:24px 22px 18px}.port{padding-bo
   <rect id="lamp" x="-12" y="-97" width="24" height="18" fill="#55797c"/>
   <path d="M-22-98L0-117L22-98ZM-22-77H22L14-70H-14Z" fill="#ba482c" stroke="#5e3d2e" stroke-width="2"/>
   <path d="M0-116V-128M-7-95V-80M6-95V-80" stroke="#354744" stroke-width="2.4"/>
-  <use href="#beam" id="lightbeam" y="-88"/>
+  <use href="#beam" id="lightbeam" opacity="0" y="-88"/>
  </g>
  <use href="#pine" x="71" y="13"/><use href="#shrub" x="36" y="22"/><use href="#shrub" x="83" y="-3"/>
  <use href="#wharf" transform="translate(-48 24) scale(-.91 .91)"/><use href="#rock" x="99" y="37"/><use href="#rock" x="-116" y="-26"/>
@@ -179,7 +196,7 @@ aside{display:flex;flex-direction:column;padding:24px 22px 18px}.port{padding-bo
    </div>
    <div class="seafoot"><p id="mapHint"></p><button id="switchRoute">规划航线 ↗</button></div>
   </div>
-  <div class="mission"><div class="questhead"><div><p class="over">灯塔修复计划</p><h2 id="questTitle">在第十日结束前点亮霜灯岬</h2></div><button id="goal">查看材料</button></div><div class="target" id="target"></div></div>
+  <div class="mission"><div class="questhead"><div><p class="over">灯塔修复计划</p><h2 id="questTitle">在第十日结束前点亮霜灯岬</h2></div><button id="goal">查看材料</button></div><div class="target" id="target"></div><div class="forecast" id="forecast"></div></div>
  </div>
  <aside id="desk" aria-label="港务台">
   <div class="port"><div><p class="over" id="placeSub"></p><h2 id="place"></h2></div><span class="badge" id="hours"></span></div>
@@ -374,6 +391,16 @@ function createVoyage(world,engine){
   function restore(raw){
     if(typeof raw!=='string'||raw.length>200000)throw new Error('文件超出存档大小');
     const value=JSON.parse(raw);
+    // Read the documented compact v0 exchange format. Always write current format.
+    if(value&&value.title===world.id&&value.version===0&&Array.isArray(value.steps)){
+      if(value.steps.length>1500)throw new Error('记录过长');
+      return replay(value.steps.map(tuple=>{
+        if(!Array.isArray(tuple)||typeof tuple[0]!=='string'||!Object.hasOwn(allowed,tuple[0]))throw new Error('存档格式错误');
+        const [type,...values]=tuple,keys=allowed[type];
+        if(keys.length!==values.length)throw new Error('存档参数个数有误');
+        return {type,...Object.fromEntries(keys.map((k,i)=>[k,values[i]]))};
+      }))
+    }
     if(!value||value.title!==world.id||value.version!==world.version)throw new Error('游戏或存档版本不匹配');
     return replay(value.actions);
   }
@@ -526,12 +553,17 @@ function renderMap(from){
   const route=dest===null?null:routes.plan(s,dest);
   $('#mapHint').textContent=s.end?(s.end==='lit'?'塔灯已经照亮航道':'第十日已结束'):route?
     name(s.port)+' → '+name(dest)+' · '+route.effect+'，用时 '+route.days+' 天':
-    s.day===w.days?'今日为最后一天。可处理港内事务。':'点岛名看航程。交易不耗天数，出航与休整会走时。';
+    s.day===w.days?'今日为最后一天。可处理港内事务。':'点岛名查看航程。只有出航和休整会消耗天数。';
   $('#switchRoute').disabled=Boolean(s.end);$('#switchRoute').textContent=route?'查看航线 ↗':'规划航线 ↗';
   chart.show(s,dest,from);
 }
 function renderGoal(){
   const s=state();
+  const horizon=Array.from({length:Math.min(4,w.days-s.day+1)},(_,i)=>s.day+i);
+  $('#forecast').innerHTML=s.end?'<strong>'+ (s.end==='lit'?'霜灯岬恢复通航。':'本季航线已关闭。')+'</strong>':('<strong>潮汐与休市港口</strong><div class="days">'+horizon.map(day=>{
+   const tide=routes.tideAt(day);
+   return '<div><small>'+(day===s.day?'今日':'第 '+day+' 天')+'</small><b>'+['→','↓','←','↑'][tide]+' 向'+w.tides[tide]+'</b><small>'+name(w.ports.findIndex((p,i)=>routes.closed(i,day)))+'休市</small></div>';
+  }).join('')+'</div>');
   $('#questTitle').textContent=s.end==='lit'?'霜灯岬已点亮':s.end?'错过了本次潮汛':'在第十日结束前点亮霜灯岬';
   $('#target').innerHTML=[0,1,2,3].map(i=>{
     const wage=i===3,have=wage?(s.end==='lit'?w.wages:s.coins):s.donated[i],need=wage?w.wages:w.required[i];
@@ -572,7 +604,7 @@ function orders(s){
  parts.sort((a,b)=>rank.indexOf(a.status.code)-rank.indexOf(b.status.code)||a.o.due-b.o.due);
  return '<p class="hint">无需预先接取，带齐货物按时到港即可。已交付 '+s.done.length+' / '+w.orders.length+'。</p><div class="jobs">'+parts.map(({o,status})=>{
    const g=w.goods[o.item],away=status.code==='away',ok=status.code==='ready';
-   return '<div class="row job'+(rank.indexOf(status.code)>=3?' completed':'')+'"><div class="desc">'+icon('good'+o.item)+'<div><h3>'+o.title+' <span class="fee">+'+o.pay+' 币</span></h3><small>'+name(o.port)+' · '+o.qty+g.unit+g.name+' · 第 '+o.due+' 天前含当天</small></div></div>'+
+   return '<div class="row job'+(rank.indexOf(status.code)>=3?' completed':'')+'"><div class="desc">'+icon('good'+o.item)+'<div><h3>'+o.title+' <span class="fee">+'+o.pay+' 币</span></h3><small>'+name(o.port)+' · '+o.qty+g.unit+g.name+' · 第 '+o.due+' 天截止</small></div></div>'+
     '<button '+(away?'data-to="'+o.port+'"':ok?'class="primary" data-job="'+o.id+'"':'disabled')+'>'+status.label+'</button></div>'
  }).join('')+'</div>';
 }

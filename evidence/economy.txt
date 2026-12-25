@@ -1,0 +1,12 @@
+Route | arrival | before wages | lit | after | provisions | jobs
+just materials 5 13 false 13 1 0
+K1 5 26 true 1 1 1
+salt and sailcloth 5 31 true 6 1 0
+extra sailcloth and K1 5 37 true 12 1 2
+K1 reward 18 => 23 before wages, lit? false
+K1 reward 19 => 24 before wages, lit? false
+K1 reward 20 => 25 before wages, lit? true
+K1 reward 21 => 26 before wages, lit? true
+K1 reward 22 => 27 before wages, lit? true
+K1 reward 23 => 28 before wages, lit? true
+PASS 4 routes, K1 threshold 20, no same-port round-trip profit

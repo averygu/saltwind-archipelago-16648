@@ -88,4 +88,11 @@ for(let n=0;n<400;n++){
  eq(history.restore(history.serialize(v)),v);
 }
 console.log('12000 mixed actions:',accepted,'committed,',rejected,'blocked without mutation');
+const sample=require('./compact-v0.json');
+const converted=history.restore(JSON.stringify(sample));eq(converted,part);
+eq(JSON.parse(history.serialize(converted)).version,1);
+for(const steps of [[['buy',0]],[['sell',0,1]],[['sail',7]],[['unknown']], [['__proto__']]]){
+ assert.throws(()=>history.restore(JSON.stringify({...sample,steps})));count++;
+}
+console.log('SW5b: v0 tuples -> v1 events, same day 3 checkpoint, 5 malformed imports rejected');
 console.log('PASS',count,'assertions');

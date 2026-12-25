@@ -1,0 +1,4 @@
+{
+  "title":"sw-16648", "version":0,
+  "steps":[["buy",0,4],["buy",3,2],["sail",1],["fulfill","K1"],["buy",1,3],["sail",3],["unload"]]
+}

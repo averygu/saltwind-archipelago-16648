@@ -54,7 +54,7 @@
  </g>
  <g id="rock"><path d="M-14-2L-2-15L11-10L16 0L0 5Z" fill="#456566"/><path fill="#a6a989" d="M-14-2L-2-15L11-10L4-5Z"/><path d="M-19-1Q-10 8 10 6" fill="none" stroke="#caedd6" stroke-width="2"/></g>
  <g id="shrub" fill="#497748"><ellipse cx="3" cy="1" rx="12" ry="6"/><circle cy="-4" r="7" fill="#77a94e"/><circle cx="-7" cy="-3" r="4" fill="#bbcc70"/></g>
- <g id="beam" opacity="0"><path fill="url(#glow)" d="M-570-42L0-2L0 3L-600 185Z"/><circle r="33" fill="#ffe98e" opacity=".4"/></g>
+ <g id="beam"><path fill="url(#glow)" d="M-570-42L0-2L0 3L-600 185Z"/><circle r="33" fill="#ffe98e" opacity=".4"/></g>
 </defs>
 <g class="isle" data-place="0" transform="translate(170 220)">
  <use href="#base"/>
@@ -109,7 +109,7 @@
   <rect id="lamp" x="-12" y="-97" width="24" height="18" fill="#55797c"/>
   <path d="M-22-98L0-117L22-98ZM-22-77H22L14-70H-14Z" fill="#ba482c" stroke="#5e3d2e" stroke-width="2"/>
   <path d="M0-116V-128M-7-95V-80M6-95V-80" stroke="#354744" stroke-width="2.4"/>
-  <use href="#beam" id="lightbeam" y="-88"/>
+  <use href="#beam" id="lightbeam" opacity="0" y="-88"/>
  </g>
  <use href="#pine" x="71" y="13"/><use href="#shrub" x="36" y="22"/><use href="#shrub" x="83" y="-3"/>
  <use href="#wharf" transform="translate(-48 24) scale(-.91 .91)"/><use href="#rock" x="99" y="37"/><use href="#rock" x="-116" y="-26"/>

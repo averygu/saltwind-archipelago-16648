@@ -48,12 +48,17 @@ function renderMap(from){
   const route=dest===null?null:routes.plan(s,dest);
   $('#mapHint').textContent=s.end?(s.end==='lit'?'塔灯已经照亮航道':'第十日已结束'):route?
     name(s.port)+' → '+name(dest)+' · '+route.effect+'，用时 '+route.days+' 天':
-    s.day===w.days?'今日为最后一天。可处理港内事务。':'点岛名看航程。交易不耗天数，出航与休整会走时。';
+    s.day===w.days?'今日为最后一天。可处理港内事务。':'点岛名查看航程。只有出航和休整会消耗天数。';
   $('#switchRoute').disabled=Boolean(s.end);$('#switchRoute').textContent=route?'查看航线 ↗':'规划航线 ↗';
   chart.show(s,dest,from);
 }
 function renderGoal(){
   const s=state();
+  const horizon=Array.from({length:Math.min(4,w.days-s.day+1)},(_,i)=>s.day+i);
+  $('#forecast').innerHTML=s.end?'<strong>'+ (s.end==='lit'?'霜灯岬恢复通航。':'本季航线已关闭。')+'</strong>':('<strong>潮汐与休市港口</strong><div class="days">'+horizon.map(day=>{
+   const tide=routes.tideAt(day);
+   return '<div><small>'+(day===s.day?'今日':'第 '+day+' 天')+'</small><b>'+['→','↓','←','↑'][tide]+' 向'+w.tides[tide]+'</b><small>'+name(w.ports.findIndex((p,i)=>routes.closed(i,day)))+'休市</small></div>';
+  }).join('')+'</div>');
   $('#questTitle').textContent=s.end==='lit'?'霜灯岬已点亮':s.end?'错过了本次潮汛':'在第十日结束前点亮霜灯岬';
   $('#target').innerHTML=[0,1,2,3].map(i=>{
     const wage=i===3,have=wage?(s.end==='lit'?w.wages:s.coins):s.donated[i],need=wage?w.wages:w.required[i];
@@ -94,7 +99,7 @@ function orders(s){
  parts.sort((a,b)=>rank.indexOf(a.status.code)-rank.indexOf(b.status.code)||a.o.due-b.o.due);
  return '<p class="hint">无需预先接取，带齐货物按时到港即可。已交付 '+s.done.length+' / '+w.orders.length+'。</p><div class="jobs">'+parts.map(({o,status})=>{
    const g=w.goods[o.item],away=status.code==='away',ok=status.code==='ready';
-   return '<div class="row job'+(rank.indexOf(status.code)>=3?' completed':'')+'"><div class="desc">'+icon('good'+o.item)+'<div><h3>'+o.title+' <span class="fee">+'+o.pay+' 币</span></h3><small>'+name(o.port)+' · '+o.qty+g.unit+g.name+' · 第 '+o.due+' 天前含当天</small></div></div>'+
+   return '<div class="row job'+(rank.indexOf(status.code)>=3?' completed':'')+'"><div class="desc">'+icon('good'+o.item)+'<div><h3>'+o.title+' <span class="fee">+'+o.pay+' 币</span></h3><small>'+name(o.port)+' · '+o.qty+g.unit+g.name+' · 第 '+o.due+' 天截止</small></div></div>'+
     '<button '+(away?'data-to="'+o.port+'"':ok?'class="primary" data-job="'+o.id+'"':'disabled')+'>'+status.label+'</button></div>'
  }).join('')+'</div>';
 }

@@ -4,4 +4,5 @@ SW3: all 8 orders pay once, including due date, late or wrong port blocked
 SW4: staged delivery 4/3/0 then 4/3/2; day 5, 26 - 25 = 1 coin, 1 supply, lamp lit
 SW5: both endings, all 24 save boundaries restored, rejected 7 damaged or mismatched saves
 12000 mixed actions: 3613 committed, 8387 blocked without mutation
-PASS 21789 assertions
+SW5b: v0 tuples -> v1 events, same day 3 checkpoint, 5 malformed imports rejected
+PASS 21796 assertions

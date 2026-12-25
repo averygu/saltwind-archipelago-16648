@@ -29,6 +29,16 @@ function createVoyage(world,engine){
   function restore(raw){
     if(typeof raw!=='string'||raw.length>200000)throw new Error('文件超出存档大小');
     const value=JSON.parse(raw);
+    // Read the documented compact v0 exchange format. Always write current format.
+    if(value&&value.title===world.id&&value.version===0&&Array.isArray(value.steps)){
+      if(value.steps.length>1500)throw new Error('记录过长');
+      return replay(value.steps.map(tuple=>{
+        if(!Array.isArray(tuple)||typeof tuple[0]!=='string'||!Object.hasOwn(allowed,tuple[0]))throw new Error('存档格式错误');
+        const [type,...values]=tuple,keys=allowed[type];
+        if(keys.length!==values.length)throw new Error('存档参数个数有误');
+        return {type,...Object.fromEntries(keys.map((k,i)=>[k,values[i]]))};
+      }))
+    }
     if(!value||value.title!==world.id||value.version!==world.version)throw new Error('游戏或存档版本不匹配');
     return replay(value.actions);
   }
