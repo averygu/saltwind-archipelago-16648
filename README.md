@@ -2,7 +2,9 @@
 
 **一套独立中型经营游戏工程 · 中文单机 · 十日航季**
 
-你只有八格货舱，却要运九件建材。四个港口轮流休市，出海还要估算潮汐。塔灯熄灭前，选好卸货时机，给修灯人留足二十五枚银币。
+你只有八格货舱，却要运九件建材。四个港口轮流休市，出海还要估算潮汐。第十天结束前，选好卸货时机，给修灯人留足二十五枚银币。
+
+**用一分钟核对第三天的账。** 下载并双击 [航海日志](build/logbook.html)，选「04 卸货」。镜砂岛的海盐委托让银币从 48 增至 69，三箱玻璃用去 27。抵达霜灯岬，木材与玻璃全部入库，银币仍是 42。切换手机或电脑，点图查看原始截图。展开「逐步核对操作」，可查这段的八次输入和每步余额。
 
 ![白帆埠的第一天](evidence/scenes/1380-start.png)
 
@@ -16,12 +18,17 @@
 node build.cjs
 node tests/accept.cjs
 node tests/economy.cjs
-git diff --exit-code -- build/index.html
+node audit/book.cjs
+git diff --exit-code -- build/index.html build/logbook.html
 ```
 
 前两套逻辑测试在启动时加载当前源码。第一套断言通过数为 21796，其中含 12000 次固定种子混合操作。第二套验证 4 种采购方案和 K1 报酬阈值。最后一行适用于 Git 工作树，预期无差异。可在 [evidence](evidence/) 逐项对照原始输出。
 
-另附浏览器黑盒脚本。仅在需要重录时，自备 Playwright 1.62.1 和配套 Chromium，在可解析到该包的环境运行 `node tests/browser.cjs test-results`。也可设置 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH 指向已有的兼容浏览器。脚本只打开本机 HTML，关闭网络，创建独立临时上下文，依序复测 1380×920、390×844、844×640 和 320×690。使用触控模拟与鼠标两种输入。此工具是可选的测试依赖。
+航海日志内嵌两个尺寸下共 14 张原始截图。两个 CSV 中的时间是各自自动化运行开始后经过的毫秒，包含页面加载与测试开销。画面为离散取样，两个尺寸按场景名和输入序列对齐。每张图旁显示画面像素尺寸，可能大于浏览器视口。日志采用单独的浏览位置键，只记选中的场景和尺寸。禁用本地存储仍可翻页和导出。
+
+要复玩其中一幕，可在展开区导出由当时的有效动作链生成的 JSON。请使用空白浏览器配置，或先把原游戏进度导出备份。在游戏的「航海日志」中导入本文件并确认。游戏恢复规则状态，菜单开关、航路预览与光标位置不写进存档。收工场景另起一局，与上一局的现金流分开记录。
+
+另附浏览器黑盒脚本。仅在需要重录时，自备 Playwright 1.62.1 和配套 Chromium，在可解析到该包的环境运行 `node tests/browser.cjs test-results`。也可设置 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH 指向已有的兼容浏览器。脚本只打开本机 HTML，关闭网络，创建独立临时上下文，依序复测 1380×920、390×844、844×640 和 320×690。使用触控模拟与鼠标两种输入。此工具是可选的测试依赖。用相同环境运行 `node tests/logbook.cjs`，可在五种宽度核对两套原图、逐幕余额、查看原图、翻页恢复与第三天存档导入。
 
 ## 一局通关
 
@@ -49,6 +56,7 @@ git diff --exit-code -- build/index.html
 |src/chart.js · page.html · layout.css · ui.js|Canvas 海图、船只动画、界面、输入、导入导出|
 |[构建器](build.cjs) · [离线成品](build/index.html)|只读源码并拼装单一 HTML，无远程依赖|
 |[固定输入](tests/voyage.json) · [验收](tests/accept.cjs) · [数值验证](tests/economy.cjs)|可从空局回放。JSON 合并了连续的同种采购，界面逐件点击|
+|[航海日志源码](audit/) · [离线实测日志](build/logbook.html)|复算操作并组装两套原图，支持导出游戏可读的存档|
 |[界面验证](tests/browser.cjs) · [截图与操作](evidence/scenes/)|保存桌面和手机各 7 个真实执行场景，可按时间、输入、余额定位|
 |[历史与缺陷复查](history.md) · [来源授权](ORIGIN.md)|核对父提交、具体场景、原创制作范围与适用限制|
 

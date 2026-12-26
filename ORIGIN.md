@@ -9,6 +9,7 @@
 |src/ 与 build.cjs|原生 JavaScript、HTML 与 CSS 新编。画布纹理由固定种子产生。存档由事件推算|
 |build/index.html|由上述源文件构建生成，未嵌入远程脚本、字体文件、图片库或音频|
 |tests/ 与 evidence/|本项目自写的行动表和脚本，记录新局离线操作、输出、截图与对应场景。输入由自动化执行|
+|audit/ 与 build/logbook.html|本项目新制排版、逐幕旁白和验证逻辑，重用本项目的图标及两套实测截图。嵌入存档来自公开测试操作的复演|
 |README.md、history.md、ORIGIN.md|本项目设计与验证说明，提交沿时间保留真实父子关系|
 
 Node.js、Git、Playwright 和 Chromium 是外部运行或开发工具，未复制其发行包或源代码。字体由浏览器从系统取得。本仓库内无第三方素材包、付款功能、用户凭证或真实生产数据。
