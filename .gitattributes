@@ -1,0 +1,2 @@
+# Keep build inputs and evidence identical when a clone has core.autocrlf=true.
+* -text
