@@ -1,0 +1,5 @@
+PASS 1380 14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win
+PASS 390 14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win
+PASS 844 14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win
+PASS 320 14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win
+PASS 980 14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win

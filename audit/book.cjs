@@ -7,7 +7,7 @@ const world=require('../data/world.json'),routes=require('../src/routes.js')(wor
 const game=require('../src/campaign.js')(world,routes,market,require('../src/contracts.js')(world));
 const history=require('../src/storage.js')(world,game);
 const keys=['start','route','commission','beacon','success','lit','late'];
-const release='ce35577db90ab4dee7eb3dc0f1361952b7792183';
+const release='278b903bea530094e268b0e64961be357b37ff3a';
 const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
 function compile(w){
  const source=text('evidence/scenes/'+w+'-scenes.csv').trimEnd().split(/\r?\n/);
@@ -74,8 +74,9 @@ desktop.forEach((r,i)=>{
  assert.deepEqual(r.ops,phone[i].ops);assert.deepEqual(r.state,phone[i].state);
  assert.equal(r.exchange,phone[i].exchange);
 });
+assert.equal(desktop[3].exchange,text('tests/third-day.json').trim(),'Day-three checkpoint must be identical to the reconstructed voyage');
 const book={release,gameSha:digest(text('build/index.html')),records:{1380:desktop,390:phone},goods:world.goods.map(g=>g.name),ports:world.ports.map(p=>p.name)};
-const contents=text('audit/book.html').replace('<!-- MARKS -->',()=>text('art/supplies.svg')).replace('/* CODE */',()=>text('audit/page.js')).replace('/* RECORDS */',()=>JSON.stringify(book).replaceAll('<','\\u003c'));
+const contents=text('audit/book.html').replace('@@BUILD@@',release.slice(0,7)).replace('<!-- MARKS -->',()=>text('art/supplies.svg')).replace('/* CODE */',()=>text('audit/page.js')).replace('/* RECORDS */',()=>JSON.stringify(book).replaceAll('<','\\u003c'));
 assert(!/(?:<script[^>]*\ssrc|@import |\bfetch\(|<iframe|<object)/i.test(contents));
 fs.writeFileSync(path.join(root,'build/logbook.html'),contents);
 console.log('PASS',desktop.length+phone.length,'original PNGs, corresponding logs and exact states. Actions per viewport',desktop.reduce((n,r)=>n+r.ops.length,0),'bytes',Buffer.byteLength(contents));

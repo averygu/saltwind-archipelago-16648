@@ -57,6 +57,7 @@ const postings=[1,22,2,8,19,1,12];
    await hit('#next');await hit('#stops button:nth-child(4)');await hit('summary');
    const download=p.waitForEvent('download');await hit('#rebuild');
    const data=fs.readFileSync(await (await download).path());
+   assert.equal(data.toString('utf8'),fs.readFileSync(path.join(root,'tests/third-day.json'),'utf8').trim());
    await p.close();p=await c.newPage();await p.goto(book);
    assert.equal(await loc('#file').textContent(),(mode===390?1380:390)+'-beacon.png');
    assert.deepEqual(await p.evaluate(()=>Object.keys(localStorage)),['saltwind.review.ce35577']);
@@ -66,8 +67,10 @@ const postings=[1,22,2,8,19,1,12];
    assert.deepEqual(await tally(),totals[3]);assert.equal(await loc('#place').innerText(),'霜灯岬');
    await p.goto(book);await hit('#next');await p.goto(game);
    assert.deepEqual(await tally(),totals[3]);assert.equal(await loc('#place').innerText(),'霜灯岬');
+   for(const s of ['[data-island="2"]','#go','[data-buy="2"]','[data-buy="2"]','[data-island="3"]','#go','#unload','#light'])await hit(s);
+   assert.equal(await loc('#dialogTitle').innerText(),'灯塔已点亮');assert.deepEqual(await tally(),totals[4]);
    await c.close();
-   console.log('PASS',width,'all 14 original images and ledgers, zoom, restored selection, actual day 3 import, game progress unchanged');
+   console.log('PASS',width,'14 original images and ledgers, zoom, selection restored, unchanged game save, day 3 import through day 5 win');
   }
   assert.deepEqual(errors,[]);assert.deepEqual(urls,[]);
  }finally{await browser.close()}
