@@ -8,7 +8,7 @@ function createTrade(world,routes) {
     const cost=qty*unit, buy=kind==='buy';
     let error='';
     if(unit===null)error='此港不出售这种货物';
-    else if(routes.closed(s.port,s.day))error='今日闭市，明日再来';
+    else if(routes.closed(s.port,s.day))error=s.day===world.days?'本季最后一日，货市已关闭':'今日闭市，明日再来';
     else if(buy&&qty+used(s)>world.capacity)error='船舱空间不足';
     else if(buy&&cost>s.coins)error='银币不足';
     else if(!buy&&qty>s.bag[item])error='船上没有足够的货物';
@@ -24,7 +24,7 @@ function createTrade(world,routes) {
   }
   function resupply(s){
     if(s.fuel>=world.fuelMax)return {error:'补给已满'};
-    if(s.coins<2)return {error:'银币不足，可休整一天补给'};
+    if(s.coins<2)return {error:s.day===world.days?'银币不足':'银币不足，可休整一天补给'};
     s.fuel++;s.coins-=2;
     return {note:'购买 1 份补给，−2 银币'};
   }

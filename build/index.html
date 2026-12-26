@@ -245,7 +245,7 @@ function createTrade(world,routes) {
     const cost=qty*unit, buy=kind==='buy';
     let error='';
     if(unit===null)error='此港不出售这种货物';
-    else if(routes.closed(s.port,s.day))error='今日闭市，明日再来';
+    else if(routes.closed(s.port,s.day))error=s.day===world.days?'本季最后一日，货市已关闭':'今日闭市，明日再来';
     else if(buy&&qty+used(s)>world.capacity)error='船舱空间不足';
     else if(buy&&cost>s.coins)error='银币不足';
     else if(!buy&&qty>s.bag[item])error='船上没有足够的货物';
@@ -261,7 +261,7 @@ function createTrade(world,routes) {
   }
   function resupply(s){
     if(s.fuel>=world.fuelMax)return {error:'补给已满'};
-    if(s.coins<2)return {error:'银币不足，可休整一天补给'};
+    if(s.coins<2)return {error:s.day===world.days?'银币不足':'银币不足，可休整一天补给'};
     s.fuel++;s.coins-=2;
     return {note:'购买 1 份补给，−2 银币'};
   }
@@ -583,13 +583,24 @@ function stats(){
  $('[data-tab="jobs"]').innerHTML='委托'+(jobCount>0?'<i aria-label="有可交付委托"></i>':'');
  $('[data-tab="repair"]').innerHTML='灯塔'+(s.port===3&&contracts.available(s).some(Boolean)?'<i aria-label="可以卸货"></i>':'');
 }
+function canLight(s){
+ return s.port===3&&contracts.ready(s)&&s.coins>=w.wages;
+}
+function lastChance(s){
+ if(s.port!==3)return '今天无法再到达霜灯岬。可撤销操作调整航线，或留在本港收工。';
+ if(contracts.available(s).some(Boolean))return '船上还有灯塔需要的材料，去「灯塔」卸货。';
+ if(canLight(s))return '材料和工钱已备齐，去「灯塔」付工钱点灯。';
+ if(contracts.ready(s))return '工钱还差 '+(w.wages-s.coins)+' 银币。可撤销操作，调整先前的交易。';
+ return '材料还没收齐。可撤销操作，调整先前的航程。';
+}
 function table(s){
  const closed=routes.closed(s.port,s.day), port=w.ports[s.port];
- let hint=closed?'今日闭市。明日恢复交易，委托和补给照常。':'每次交易 1 件。下方价格以银币计，「—」表示缺货。';
+ const last=s.day===w.days;
+ const hint=closed&&last?'最后一天，货市关闭。灯塔仍可收货和点灯。':closed?'今日闭市。明日恢复交易，委托和补给照常。':'每次交易 1 件。下方价格以银币计，「—」表示缺货。';
  const stock=port.buy.map((v,i)=>v===null?null:i).filter(i=>i!==null);
  const missing=i=>Math.max(0,contracts.need(s,i)-s.bag[i]);
  const rest=stock.filter(i=>missing(i)>0);
- const note=closed?'可到委托页查看收货人，或休整等开市。':rest.length?'在这里还能补齐 '+rest.map(i=>w.goods[i].name+' ×'+missing(i)).join('、')+'。':'各地货价不同，出航前查一查委托。';
+ const note=last?lastChance(s):closed?'可到委托页查看收货人，或休整等开市。':rest.length?'在这里还能补齐 '+rest.map(i=>w.goods[i].name+' ×'+missing(i)).join('、')+'。':'各地货价不同，出航前查一查委托。';
  return '<p class="hint">'+hint+'</p><div class="trade head"><span>货物</span><span>在船</span><span>买进价</span><span>卖出价</span></div>'+
   w.goods.map((g,i)=>{
     const buy=shop.quote(s,i,'buy'),sell=shop.quote(s,i,'sell');
@@ -611,9 +622,14 @@ function orders(s){
 function routesTab(s){
  const p=w.ports.map((o,i)=>routes.plan(s,i)).filter(Boolean);
  const chosen=p.find(o=>o.to===dest);
- const head='<p class="hint">从'+name(s.port)+'出发。逆潮多用 1 天，顺潮节省 1 份补给。当日靠港可交易。</p>';
- const list='<div class="routes">'+p.map(z=>'<button data-route="'+z.to+'" aria-pressed="'+(z.to===dest)+'"><span>'+name(z.to)+'<small>'+z.effect+' · '+z.days+' 天 · '+z.cost+' 补给</small></span><span class="ell">'+(z.arrival>w.days?'超期':'第 '+z.arrival+' 天抵达')+'<small class="'+(z.shut?'warn':'')+'">'+(z.shut?'闭市仍可交货':'当日开市')+'</small></span></button>').join('')+'</div>';
+ if(s.day===w.days){
+  return '<p class="hint">今天是航季最后一天，所有航线都来不及靠港。</p><p class="marketnote">'+lastChance(s)+'</p>'+
+   '<button class="primary full" id="go" disabled>本季无法再出航</button>';
+ }
+ const head='<p class="hint">从'+name(s.port)+'出发。逆潮多用 1 天，顺潮节省 1 份补给。闭市日可交货。</p>';
+ const list='<div class="routes">'+p.map(z=>'<button data-route="'+z.to+'" aria-pressed="'+(z.to===dest)+'"><span>'+name(z.to)+'<small>'+z.effect+' · '+z.days+' 天 · '+z.cost+' 补给</small></span><span class="ell">'+(z.arrival>w.days?'超期':'第 '+z.arrival+' 天抵达')+'<small class="'+(z.shut?'warn':'')+'">'+(z.arrival>w.days?'超过十日':z.shut?'闭市仍可交货':'当日开市')+'</small></span></button>').join('')+'</div>';
  if(!chosen)return head+list+'<p class="marketnote">选择航线后可先看目的地的货源与交货期限。</p>';
+ if(chosen.arrival>w.days)return head+list+'<p class="marketnote">这条航线要到第 '+chosen.arrival+' 天才能抵达，已超出十日期限。</p><button class="primary full" id="go" disabled>抵达时已超过十日</button>';
  const z=chosen,port=w.ports[z.to],stock=port.buy.map((price,i)=>price===null?'':w.goods[i].name+' '+price).filter(Boolean),jobs=w.orders.filter(o=>o.port===z.to&&!s.done.includes(o.id)&&z.arrival<=o.due);
  const hint=(z.shut?'抵港日闭市。开市售价为':'货市售价为')+stock.join('、')+'。';
  return head+list+'<div class="sailInfo"><h3>'+port.name+' · '+port.sub+'</h3><p>'+hint+'</p><p>'+(jobs.length?'可赶上的委托有'+jobs.map(o=>o.title).join('、')+'。':'没有仍在期限内的委托。')+(z.to===3?'可将木材、玻璃和灯油卸入灯塔。':'')+'</p></div><button id="go" class="primary full"'+disabled(z.reason)+'>'+(z.reason||'出航前往'+port.name+'　−'+z.cost+' 补给')+'</button>';
@@ -684,7 +700,7 @@ $('#undo').onclick=()=>{
 $('#goal').onclick=()=>toTab('repair',null,true);
 $('#switchRoute').onclick=()=>toTab('sail',dest,true);
 $('#rest').onclick=()=>{
- if(state().day===w.days)approve('结束第十日？','塔灯尚未点亮。现在收工将结算为未完成。','确认收工',()=>perform({type:'finish'}));
+ if(state().day===w.days)approve('结束第十日？',(canLight(state())?'现在还可以点灯。':state().port===3&&contracts.available(state()).some(Boolean)?'还有材料可以卸入灯塔。':'塔灯尚未点亮。')+'现在收工将结算为未完成。','确认收工',()=>perform({type:'finish'}));
  else perform({type:'rest'});
 };
 $('#supply').onclick=()=>perform({type:'supply'});

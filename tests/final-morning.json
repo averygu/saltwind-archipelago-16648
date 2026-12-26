@@ -1,0 +1,64 @@
+{
+  "title": "sw-16648",
+  "version": 1,
+  "actions": [
+    {
+      "type": "buy",
+      "item": 0,
+      "qty": 4
+    },
+    {
+      "type": "buy",
+      "item": 3,
+      "qty": 2
+    },
+    {
+      "type": "sail",
+      "to": 1
+    },
+    {
+      "type": "fulfill",
+      "id": "K1"
+    },
+    {
+      "type": "buy",
+      "item": 1,
+      "qty": 3
+    },
+    {
+      "type": "sail",
+      "to": 3
+    },
+    {
+      "type": "unload"
+    },
+    {
+      "type": "sail",
+      "to": 2
+    },
+    {
+      "type": "buy",
+      "item": 2,
+      "qty": 2
+    },
+    {
+      "type": "sail",
+      "to": 3
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "rest"
+    }
+  ]
+}
